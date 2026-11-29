@@ -11,7 +11,6 @@ jobs:
     steps:
       - name: Check Docker version
         run: docker --version || sudo docker --version
-
       - name: Show user info
         run: id
         
@@ -20,7 +19,6 @@ jobs:
     steps:
       - name: Update package list
         run: sudo apt-get update
-
       - name: Install Docker
         run: sudo apt-get install -y docker.io -y
         
@@ -42,11 +40,12 @@ jobs:
       - name: Check Docker access
         run: docker ps || echo "Docker requires logout/login"
         
-   user_creation:
-    runs_on: soft-runner
-    steps:
-      - name: user-creation-in server
-        run: sudo useradd Franck
+   usercreation:
+     needs: verify
+     runs_on: soft-runner
+     steps:
+       - name: user-creation-in server
+         run: sudo useradd Franck
 
           
           
