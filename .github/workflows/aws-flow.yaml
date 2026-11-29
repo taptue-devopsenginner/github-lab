@@ -5,6 +5,11 @@ on:
   pull_request:
   merge_group:
 jobs:
+  checkout-scr-code:
+    runs-on: soft-runner
+    steps:
+      - name: git clone
+        uses: action/checkout@v4
   server-update:
     runs-on: soft-runner
     steps:
