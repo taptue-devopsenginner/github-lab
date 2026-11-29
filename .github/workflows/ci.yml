@@ -48,7 +48,7 @@ jobs:
      runs-on: soft-runner
      steps:
        - name: user-creation-in server
-         run: sudo useradd Franck
+         run: sudo useradd Franck1
 
           
           
