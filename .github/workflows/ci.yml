@@ -30,8 +30,9 @@ jobs:
     runs-on: soft-runner
     steps:
       - name: Add ubuntu to docker group
-        run: sudo usermod -aG docker $user
-
+        run: sudo usermod -aG docker $USER
+             cat /etc/os-release
+             
       - name: Verify groups
         run: groups ubuntu
 
