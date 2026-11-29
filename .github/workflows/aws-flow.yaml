@@ -6,7 +6,7 @@ on:
   merge_group:
 jobs:
   checkout-scr-code:
-    needs: user-creation
+    needs: apache-installation
     runs-on: soft-runner
     steps:
       - name: git clone
@@ -43,6 +43,6 @@ jobs:
     needs: [apache-installation,server-update]
     steps:
       -  name: user-creation
-         run: sudo useradd Arnaud
+         run: sudo useradd Arnaud1
         
   
