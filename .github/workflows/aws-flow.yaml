@@ -37,6 +37,6 @@ jobs:
     needs: [apache-installation,server-update]
     steps:
       -  name: user-creation
-         run: sudo useradd Danielle
+         run: sudo useradd Danielle1
         
   
