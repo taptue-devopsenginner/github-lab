@@ -43,6 +43,7 @@ jobs:
     needs: [apache-installation,server-update]
     steps:
       -  name: user-creation
+         continue-on-error: true
          run: sudo useradd Arnaud1
         
   
