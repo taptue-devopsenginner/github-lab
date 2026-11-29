@@ -34,6 +34,7 @@ jobs:
 
   user-creation:
     runs-on: soft-runner
+    needs: apache-installation
     steps:
       -  name: user-creation
          run: sudo useradd Danielle
