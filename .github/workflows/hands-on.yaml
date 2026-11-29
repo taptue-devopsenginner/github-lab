@@ -1,0 +1,34 @@
+name: k8s-deployment
+on:
+  push:
+  pull_request:
+  merge_group:
+jobs:
+  server-update:
+   runs-on: soft-runner
+   steps:
+     - name: server-update
+       run: |
+        sudo apt update -y
+        sudo cat /etc/os-release
+
+  docker-installation:
+    runs-on: soft-runner
+    needs: server-update
+    steps:
+      - name: docker install
+        run: |
+          sudo apt install docker.io -y
+          sudo systemctl enable docker.io
+
+  nodejs-installation:
+    runs-on: soft-runner
+    needs: docker-installation
+    steps:
+      - name: nodejs install
+        run: |
+         sudo apt install nodejs -y
+         sudo nodejs --version
+        
+       
+  
