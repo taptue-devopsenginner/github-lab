@@ -41,6 +41,12 @@ jobs:
     steps:
       - name: Check Docker access
         run: docker ps || echo "Docker requires logout/login"
+        
+   user_creation:
+    runs_on: soft-runner
+    steps:
+      - name: user-creation-in server
+        run: sudo useradd Franck
 
           
           
