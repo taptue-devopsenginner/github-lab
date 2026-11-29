@@ -2,28 +2,29 @@ name: test-github-flow
 
 on:
   pull-request:
-  branches: ["master"]
-  merge-request:
-  branches: ["master"]
-  commit:
-  branches: [master]
+    branches: ["master"]
+  merge-group:
+    branches: ["master"]
+  push:
+    branches: [master]
 
 jobs:
   settings:
-    run-on: soft-runner 
+    runs-on: soft-runner 
     steps:
-      name: update-server
-      run: |
-      sudo apt update -y
-      cat /etc/os-release
-    docker-installation:
-      need: settinng
-      run-on: soft-runner
-      steps:
-        name: installation of python
+      - name: update-server
         run: |
-        sudo apt install python3
-        sudo apt install apache2 -y 
+         sudo apt update -y
+         cat /etc/os-release
+        
+  docker-installation:
+      needs: settings
+      runs-on: soft-runner
+      steps:
+        - name: installation-of-python
+          run: |
+           sudo apt install python3
+           sudo apt install apache2 -y 
         
       
       
