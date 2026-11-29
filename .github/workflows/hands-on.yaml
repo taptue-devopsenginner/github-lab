@@ -19,7 +19,7 @@ jobs:
       - name: docker install
         run: |
           sudo apt install docker.io -y
-          sudo systemctl enable docker.io
+        #sudo systemctl enable docker.io
 
   nodejs-installation:
     runs-on: soft-runner
