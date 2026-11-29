@@ -6,7 +6,7 @@ on:
   merge-group:
     branches: ["master"]
   push:
-    branches: [master]
+    branches: ["master"]
 # learning github action.
 jobs:
   settings:
