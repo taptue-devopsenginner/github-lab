@@ -18,8 +18,6 @@ jobs:
   docker-install:
     runs-on: soft-runner
     steps:
-      - name: Remove conflicting packages
-
       - name: Update package list
         run: sudo apt-get update
 
