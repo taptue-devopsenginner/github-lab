@@ -1,9 +1,9 @@
 name: test
 
 on:
-  pull-request:
+  pull_request:
     branches: ["master"]
-  merge-group:
+  merge_group:
     branches: ["master"]
   push:
     branches: ["master"]
