@@ -1,0 +1,35 @@
+name: sdk-deployment
+
+on:
+  push:
+  pull_request:
+  merge_group:
+jobs:
+  server-update:
+    runs-on: soft-runner
+    steps:
+      - name: server-update
+        run: |
+         sudo apt update -y
+         sudo cat /etc/os-release
+  apache-installation:
+    needs: server-update
+    runs-on: soft-runner
+    steps:
+      - name: apache2-installation
+        run: |
+         sudo apt install apache2 -y
+         sudo systemctl enable apache2
+      - name: check status of apache
+        run: systemctl status apache2
+  if_container-is-running:
+    needs: apache-installation
+    runs-on: soft-runner
+    steps:
+      - name: any running container
+        run: |
+          docker ps -a 
+      - name: welcome message
+        run: echo "welcome to ubuntu!"
+        
+  
