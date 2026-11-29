@@ -28,8 +28,8 @@ jobs:
     steps:
       - name: any running container
         run: |
-          docker ps -a 
+          sudo docker ps -a 
       - name: welcome message
-        run: echo "welcome to ubuntu!"
+        run: sudo echo "welcome to ubuntu!"
         
   
