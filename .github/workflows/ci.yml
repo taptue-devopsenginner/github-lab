@@ -6,7 +6,7 @@ on:
   merge_group:
     branches: ["master"]
   push:
-    branches: ["master"]
+    branches: ["dev"]
 
 jobs:
   setup:
