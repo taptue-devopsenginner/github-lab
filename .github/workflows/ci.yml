@@ -16,7 +16,7 @@ jobs:
         run: id
         
   docker-install:
-    runs-on: ubuntu-latest
+    runs-on: soft-runner
     steps:
       - name: Remove conflicting packages
         run: sudo apt-get remove -y docker docker-engine docker.io containerd runc
@@ -30,7 +30,7 @@ jobs:
 
   configure:
     needs: setup
-    runs-on: ubuntu-latest
+    runs-on: soft-runner
     steps:
       - name: Add ubuntu to docker group
         run: sudo usermod -aG docker $user
